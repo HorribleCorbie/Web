@@ -35,9 +35,7 @@ const textOfError = (error) => {
     const data = error.response.data
     const text = isArray(data) ? data.join(',') : typeof data === 'string' || data.detail || data.message || data.error
 
-    const answer = text || statusMessages[status]
-
-    return answer
+    return text
 }
 
 app.config.errorHandler = (err, vm, info) => {
