@@ -13,9 +13,9 @@ def custom_exception_handler(exc, context):
     response = exception_handler(exc, context)
 
     if response is not None:
-        if response.data.get('detail').code is not None:
+        if isinstance(response.data, dict) and response.data.get('detail').code is not None:
             code = response.data.get('detail').code
             if code in statusMessages:
                 response.data['detail'] = statusMessages[code]
-
+  
     return response
