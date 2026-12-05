@@ -145,8 +145,8 @@ class RoomsViewset(mixins.CreateModelMixin,
         for f in files:
             Image.objects.create(room=room, picture=f)
             
-        delete_images = getattr(self.request.data, 'images_to_delete', None)
-        if delete_images is not None:
+        delete_images = self.request.data.getlist('images_to_delete')
+        if delete_images is not []:
             for d in delete_images:
                 image = Image.objects.get(id=d)
                 image.delete() 
