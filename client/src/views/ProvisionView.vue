@@ -215,7 +215,7 @@ const exportHref = computed(() => {
                         </td>
                         <td>{{ provision.quantity }}</td>
                         <td>{{ provision.price }}</td>
-                        <td v-if="(provision.user === id || isSuperUser) && thisCanBeAddAndChanged">
+                        <td v-if="thisCanBeAddAndChanged">
                             <div class="buttons-div">
                                 <button class="btn btn-success" @click="onProvisionEditClick(provision)"
                                     data-bs-toggle="modal" data-bs-target="#editProvisionModal">

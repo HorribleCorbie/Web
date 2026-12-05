@@ -277,7 +277,7 @@ let formattedRooms = computed(() => {
                     <i class="bi bi-x"></i>
                   </button>
                 </div>
-                <button class="btn btn-warning" v-if="role == 2 || (isSuperUser && thisCanBeAddAndChanged)"
+                <button class="btn btn-warning" v-if="role == 2 || thisCanBeAddAndChanged"
                   @click="selectedRoom = room; accomodattionModal = true">
                   <i class="bi bi-plus-circle"></i>
                 </button>

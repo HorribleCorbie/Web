@@ -183,7 +183,7 @@ watch(page, () => {
                         <td>{{ accomodattion.out_date }}</td>
                         <td>{{ accomodattion.price }}</td>
                         <td>{{ accomodattion.client_name }}</td>
-                        <td v-if="(accomodattion.user === id || isSuperUser) && thisCanBeAddAndChanged">
+                        <td v-if="thisCanBeAddAndChanged">
                             <div class="buttons-div">
                                 <button class="btn btn-success" @click="onAccomodattionEditClick(accomodattion)"
                                     data-bs-toggle="modal" data-bs-target="#editAccomodattionModal">

@@ -41,7 +41,7 @@ async function onLoginClick() {
         </form>
         <div class="register">
             <span>У вас нет учетной записи? </span>
-            <a type="button" class="btn btn-info" href="/register">Зарегестрируйтесь</a>
+            <a type="button" class="btn btn-info" href="/register">Зарегистрируйтесь</a>
         </div>
     </div>
 </template>

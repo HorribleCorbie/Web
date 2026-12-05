@@ -1,6 +1,6 @@
 from rest_framework.exceptions import ValidationError
 from .models import Accomodattion, Profile, Provision
-from django.utils import timezone
+from datetime import date
 
 class ServiceAccomodation:
     
@@ -97,7 +97,7 @@ class ServiceProvision:
         if (quantity<=0 or quantity>100):
             raise ValidationError("Количество должно быть в диапазоне от 1 до 100")
 
-        if not (accomodattion.in_date <= timezone.now() <= accomodattion.out_date):
+        if not (accomodattion.in_date <= date.today() <= accomodattion.out_date):
             raise ValidationError("Проживание должно быть активно.")
 
         price = service.price * quantity
@@ -122,8 +122,7 @@ class ServiceProvision:
 
         if (quantity<=0 or quantity>100):
             raise ValidationError("Количество должно быть в диапазоне от 1 до 100")
-
-        if (accommodattion != instance["accomodattion"]):
+        if (accommodattion != instance.accomodattion):
             raise ValidationError("Нельзя переназначить оказание услуг")
 
         for attr, value in data.items():

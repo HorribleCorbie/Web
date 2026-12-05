@@ -145,10 +145,11 @@ class RoomsViewset(mixins.CreateModelMixin,
         for f in files:
             Image.objects.create(room=room, picture=f)
             
-        delete_images = self.request.data.getlist('images_to_delete')
-        for d in delete_images:
-            image = Image.objects.get(id=d)
-            image.delete() 
+        delete_images = getattr(self.request.data, 'images_to_delete', None)
+        if delete_images is not None:
+            for d in delete_images:
+                image = Image.objects.get(id=d)
+                image.delete() 
         
 
 class ImageViewset(mixins.CreateModelMixin, 
@@ -627,12 +628,17 @@ class UserViewset(mixins.CreateModelMixin,
     queryset= User.objects.select_related('profile')
     serializer_class = UserSerializer
 
+    def get_permissions(self):
+            if self.action in ['list', 'create',] and self.request.user.is_authenticated:
+                return [AllowAny()]
+            return [OTPRequired(), RolePermission()]
+
     def get_queryset(self):
         queryset = super().get_queryset()
         role = self.request.query_params.get('role')
         
-        if(role==Profile.Role.client):
-            return queryset.filter(username=self.request.user.get_username)
+        if(role=='2' and self.request.user.profile.role == 2):
+            return queryset.filter(username=self.request.user.get_username())
 
         if role:
             queryset = queryset.filter(profile__role=role)
@@ -739,19 +745,6 @@ class ProfileViewSet(GenericViewSet):
         otp_good = cache.get('otp_good', False)
         return Response({
             'otp_good': otp_good
-        })
-
-    @action(detail=False, url_path='otp-required', permission_classes=[OTPRequired])
-    def page_with_otp_required(self, *args, **kwargs):
-        return Response({
-            'success': True
-        })
-        
-            
-    @action(detail=False, url_path="check-login", methods=['GET'], permission_classes=[])
-    def get_check_login(self, request, *args, **kwargs):
-        return Response({
-            'is_authenticated': self.request.user.is_authenticated
         })
 
     @action(detail=False, url_path="register", methods=['POST'])

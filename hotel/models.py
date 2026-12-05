@@ -11,7 +11,7 @@ class Profile(models.Model):
         employee = 1
         client = 2
     user = models.OneToOneField("auth.User", on_delete=models.CASCADE, null=True, blank=True)
-    role = models.IntegerField("Роль", choices=Role, default=Role.undefined)
+    role = models.IntegerField("Роль", choices=Role, default=Role.client)
     otp_key  = models.CharField("Секретный ключ", max_length=32, null=True, blank=True)
 
     class Meta:
@@ -77,7 +77,6 @@ class Accomodattion(models.Model):
             self.price = ((self.out_date-self.in_date).days+1)*self.room.price
         
         super().save(*args, **kwargs)
-
 
 class Provision(models.Model):
     quantity = models.IntegerField("Количество")
